@@ -8,7 +8,7 @@
 **Mail, calendars, contacts and booking pages.** Tunako Mail is one of the twelve apps of [Tunako](https://tunako-app.github.io/landing/), a suite of business apps with one account, one look, and links between the apps instead of copies, made by the team behind [Invoicerr](https://invoicerr.app).
 
 > [!NOTE]
-> Tunako Mail is in design. There is no code to run yet, and nothing here is a promise of a date.
+> Tunako Mail is planned. There is no code to run yet, and nothing here is a promise of a date.
 
 ## What it will do
 
