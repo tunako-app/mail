@@ -18,8 +18,8 @@ services:
       - stalwart-etc:/etc/stalwart
       - stalwart-data:/var/lib/stalwart
     ports:
-      - "127.0.0.1:5190:8080"
-      - "127.0.0.1:5125:25"
+      - "127.0.0.1:${STALWART_HTTP_PORT:-5190}:8080"
+      - "127.0.0.1:${STALWART_SMTP_PORT:-5125}:25"
 volumes:
   stalwart-etc:
   stalwart-data:
