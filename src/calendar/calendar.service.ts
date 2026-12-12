@@ -453,7 +453,14 @@ export class Calendars implements OnModuleInit {
   /** Events in a range, recurrences expanded. Somebody else's calendar the caller has no right on shows busy blocks only. */
   async between(
     userId: string,
-    q: { from?: string; to?: string; calendarIds?: string; userId?: string; limit?: string },
+    q: {
+      from?: string;
+      to?: string;
+      calendarIds?: string;
+      userId?: string;
+      attendee?: string;
+      limit?: string;
+    },
   ) {
     const from = new Date(q.from ?? '');
     const to = new Date(q.to ?? '');
@@ -463,10 +470,22 @@ export class Calendars implements OnModuleInit {
     const limit = Math.min(1000, Math.max(1, Number(q.limit ?? 500) || 500));
     await this.sync.pullFor(q.userId ? [userId, q.userId] : [userId]);
     const wanted = q.calendarIds ? q.calendarIds.split(',').filter(Boolean) : null;
-    const rows =
+    const attendee = q.attendee?.trim().toLowerCase();
+    if (q.attendee !== undefined && (!attendee || !isEmail(attendee)))
+      bad('attendee must be an email address');
+    let rows =
       q.userId && q.userId !== userId
         ? await this.othersEvents(userId, q.userId, from, to)
         : await this.mineEvents(userId, wanted, from, to);
+    if (attendee) {
+      // A busy block hides what the event is: telling who is invited to it would give that away, so it never matches.
+      const { rows: hits } = await this.db.query<{ event_id: string }>(
+        'SELECT DISTINCT event_id FROM event_attendees WHERE lower(email) = $1 AND event_id = ANY($2)',
+        [attendee, rows.map((r) => r.e.id)],
+      );
+      const invited = new Set(hits.map((h) => h.event_id));
+      rows = rows.filter((r) => !r.busy && invited.has(r.e.id));
+    }
     const out: Array<{ at: string; item: unknown }> = [];
     for (const { e, busy } of rows) {
       for (const occ of this.occurrences(e, from, to)) {

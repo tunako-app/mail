@@ -108,6 +108,38 @@ describe('events', () => {
     expect((await t.get('carol', `/api/events/${event.id}`)).status).toBe(200);
   });
 
+  it('filters the events by attendee, from the calendars the caller may view only', async () => {
+    const range = 'from=2026-12-14T00:00:00Z&to=2026-12-15T00:00:00Z';
+    const ids = (r: { body: any }) => r.body.map((e: any) => e.id);
+    // An outsider invited by address, whatever the case of the query; the organizer counts as an attendee.
+    expect(ids(await t.get('alice', `/api/events?${range}&attendee=Client@Outside.example`))).toEqual([
+      event.id,
+    ]);
+    expect(ids(await t.get('alice', `/api/events?${range}&attendee=${alice.address}`))).toContain(event.id);
+    // Nobody else is invited: an empty list, not an error.
+    expect(ids(await t.get('alice', `/api/events?${range}&attendee=nobody@outside.example`))).toEqual([]);
+    // The limit applies after the filter.
+    expect(ids(await t.get('alice', `/api/events?${range}&attendee=client@outside.example&limit=1`))).toEqual(
+      [event.id],
+    );
+    // A person who may view alice's calendar sees the meeting with a contact, which is the CRM's timeline.
+    expect(
+      ids(await t.get('carol', `/api/events?${range}&userId=alice&attendee=client@outside.example`)),
+    ).toEqual([event.id]);
+    // A person with no right on it only gets busy blocks, and a busy block never tells who is invited.
+    await t.seedOrg(['erin']);
+    await t.hire('erin', 'Erin Roux');
+    const busy = await t.get('erin', `/api/events?${range}&userId=alice`);
+    expect(busy.body.some((e: any) => e.busy)).toBe(true);
+    expect(
+      await t.get('erin', `/api/events?${range}&userId=alice&attendee=client@outside.example`),
+    ).toMatchObject({
+      status: 200,
+      body: [],
+    });
+    expect((await t.get('alice', `/api/events?${range}&attendee=not-an-address`)).status).toBe(400);
+  });
+
   it('answers an invitation, mails the organizer, and refuses a person who is not invited', async () => {
     expect((await t.post('carol', `/api/events/${event.id}/rsvp`, { response: 'accepted' })).status).toBe(
       403,
