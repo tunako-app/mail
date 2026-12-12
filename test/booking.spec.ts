@@ -152,7 +152,9 @@ describe('a client with no account', () => {
       email: 'autre@x.example',
     });
     expect(r.status).toBe(400); // no longer one the page offers
-    // The race itself: both pass the check, the unique index says no to the second.
+    // The race itself: one of the two is booked. The loser gets 409 from the unique index when both passed the
+    // check, or 400 when the winner had already committed and the slot was no longer offered: which one depends
+    // on how the two requests interleave, so the test accepts both and only insists on a single winner.
     const [a, b] = await Promise.all(
       [slots[2], slots[2]].map((s, i) =>
         pub('POST', '/api/public/booking-pages/premier-rdv/bookings', {
@@ -162,7 +164,9 @@ describe('a client with no account', () => {
         }),
       ),
     );
-    expect([a.status, b.status].sort()).toEqual([201, 409]);
+    const [won, lost] = [a.status, b.status].sort();
+    expect(won).toBe(201);
+    expect([400, 409]).toContain(lost);
   });
 
   it('stops a bot (hidden field), a bad address, and more than three upcoming bookings by one address', async () => {
