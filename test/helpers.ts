@@ -558,7 +558,10 @@ function smtp(
     `QUIT`,
   ];
   return new Promise((resolve, reject) => {
-    const sock = createConnection({ host: '127.0.0.1', port: Number(process.env.STALWART_SMTP_PORT ?? 5125) });
+    const sock = createConnection({
+      host: '127.0.0.1',
+      port: Number(process.env.STALWART_SMTP_PORT ?? 5125),
+    });
     let i = -1;
     let buf = '';
     sock.on('data', (d) => {

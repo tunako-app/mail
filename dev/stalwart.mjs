@@ -33,10 +33,12 @@ async function waitUp() {
 // with no Internet has no rules and so no verdict, which is why this only showed up in CI. A development server
 // has no use for the filter, and the blocked-sender lists Mail manages are Sieve, not the filter.
 async function noSpamFilter() {
-  const [[, r]] = (await jmap([['x:SpamSettings/set', { update: { singleton: { enable: false } } }, 'a']])).methodResponses;
+  const [[, r]] = (await jmap([['x:SpamSettings/set', { update: { singleton: { enable: false } } }, 'a']]))
+    .methodResponses;
   if (!r.updated) throw new Error(`could not switch the spam filter off: ${JSON.stringify(r)}`);
   // The filter reads its settings once: without this the running server keeps filtering until its next start.
-  const [[, reload]] = (await jmap([['x:Action/set', { create: { a: { '@type': 'ReloadSettings' } } }, 'a']])).methodResponses;
+  const [[, reload]] = (await jmap([['x:Action/set', { create: { a: { '@type': 'ReloadSettings' } } }, 'a']]))
+    .methodResponses;
   if (!reload.created) throw new Error(`could not reload the settings: ${JSON.stringify(reload)}`);
 }
 
