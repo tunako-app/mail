@@ -1,0 +1,25 @@
+# Development mail server for Tunako Mail: Stalwart, on 127.0.0.1 only.
+#   5190  HTTP: JMAP, the management API and CalDAV/CardDAV (what the Mail service talks to)
+#   5125  SMTP: how a test delivers "outside" mail into a local mailbox (never relays to the Internet)
+# The admin password comes from .env.dev, made (random, gitignored) by `npm run dev:env`; nothing secret is
+# committed. First start: `npm run dev:env && docker compose --env-file .env.dev -f compose.dev.yaml up -d
+# && npm run dev:stalwart` (the last one sets the server up once and restarts it).
+# TODO(platform): move this service to the shared stack once the platform runs a mail server.
+name: tunako-mail-dev
+services:
+  stalwart:
+    image: stalwartlabs/stalwart:v1
+    init: true
+    environment:
+      # Pins the administrator the Mail service signs in with. Development only: a real deployment creates an
+      # API key or an administrator account in Stalwart and gives its credentials to Mail instead.
+      STALWART_RECOVERY_ADMIN: admin:${STALWART_ADMIN_PASSWORD:?run "npm run dev:env" first (creates .env.dev), then docker compose --env-file .env.dev -f compose.dev.yaml up -d}
+    volumes:
+      - stalwart-etc:/etc/stalwart
+      - stalwart-data:/var/lib/stalwart
+    ports:
+      - "127.0.0.1:5190:8080"
+      - "127.0.0.1:5125:25"
+volumes:
+  stalwart-etc:
+  stalwart-data:
