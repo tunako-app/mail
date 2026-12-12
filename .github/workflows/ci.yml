@@ -1,0 +1,33 @@
+name: CI
+on:
+  push:
+    branches: [main]
+  pull_request:
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      # The shared services (PostgreSQL, NATS, OpenFGA) and the authorization model come from the platform.
+      - uses: actions/checkout@v4
+        with:
+          repository: tunako-app/platform
+          path: platform
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - name: Start the shared services
+        working-directory: platform
+        run: npm ci && npm run stack:services && npm run seed
+      # The mail server the tests talk to: Stalwart, set up once with a random administrator password.
+      - name: Start Stalwart
+        run: |
+          node dev/env.mjs
+          docker compose --env-file .env.dev -f compose.dev.yaml up -d
+          node dev/stalwart.mjs
+      - run: npm ci
+      - run: npm run build
+      - run: npx biome ci .
+      - run: npm test
+        env:
+          PLATFORM_DIR: ${{ github.workspace }}/platform

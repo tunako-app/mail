@@ -1,0 +1,1047 @@
+/* Tunako Mail: the look of the mockups, in the Récif tokens of @tunako/ui. */
+.ml-shell {
+  min-height: 100%;
+  height: auto;
+  background: var(--background);
+}
+.ml-appbar {
+  display: flex;
+  align-items: center;
+  gap: 32px;
+  padding: 0 24px;
+  background: var(--card);
+  border-bottom: 1px solid var(--border);
+  min-height: 56px;
+  overflow-x: auto;
+}
+.ml-appbar__name {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font: 600 20px / 28px var(--font-sans);
+  color: var(--foreground);
+  text-decoration: none;
+}
+.ml-appbar nav {
+  display: flex;
+  gap: 8px;
+  flex: 1;
+}
+.ml-appbar nav a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 56px;
+  padding: 0 12px;
+  color: var(--ink-2);
+  text-decoration: none;
+  font-weight: 500;
+  border-bottom: 2px solid transparent;
+  white-space: nowrap;
+}
+.ml-appbar nav a:hover {
+  color: var(--foreground);
+}
+.ml-appbar nav a[aria-current="page"] {
+  color: var(--foreground);
+  font-weight: 600;
+  border-bottom-color: var(--corail);
+}
+.ml-appbar__write {
+  white-space: nowrap;
+  padding: 10px 18px;
+}
+.ml-main {
+  width: 100%;
+  flex: 1;
+}
+.ml-h1 {
+  font: 500 28px / 34px var(--font-heading);
+  letter-spacing: -0.005em;
+  margin: 0;
+}
+.ml-sub {
+  color: var(--muted-foreground);
+  font-size: 13px;
+  line-height: 18px;
+  margin: 0;
+}
+.ml-eyebrow {
+  margin: 16px 0 8px;
+  font: 600 12px / 16px var(--font-sans);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--muted-foreground);
+}
+.ml-empty {
+  margin: 32px;
+  color: var(--muted-foreground);
+}
+.ml-note {
+  margin: 12px 0;
+  padding: 10px 14px;
+  border-radius: var(--radius-control);
+  background: var(--info);
+  color: var(--info-foreground);
+}
+.ml-tag {
+  display: inline-block;
+  padding: 0 8px;
+  border-radius: 999px;
+  font-size: 12px;
+  line-height: 18px;
+  background: var(--sunken);
+  color: var(--ink-2);
+}
+.ml-ok {
+  color: var(--success-foreground);
+  background: var(--success);
+  padding: 0 8px;
+  border-radius: 999px;
+  font-size: 12px;
+}
+.ml-warn {
+  color: var(--warning-foreground);
+  background: var(--warning);
+  padding: 0 8px;
+  border-radius: 999px;
+  font-size: 12px;
+}
+.ml-pre {
+  white-space: pre-wrap;
+}
+.ml-avatar {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  background: var(--encre);
+  color: #fff;
+  font-weight: 600;
+}
+.ml-check {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  margin: 8px 0;
+}
+.ml-row {
+  display: flex;
+  gap: 16px;
+  align-items: flex-end;
+  flex-wrap: wrap;
+}
+.ml-row > * {
+  flex: 1;
+  min-width: 160px;
+}
+.ml-field {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  margin: 10px 0;
+}
+.ml-field > span,
+.ml-field > label,
+.ml-field > legend {
+  font-weight: 600;
+  font-size: 13px;
+}
+.ml-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+  margin: 12px 0;
+}
+.ml-card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-panel);
+  padding: 16px 20px;
+  margin: 12px 0;
+}
+.ml-cards {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.ml-table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 12px 0;
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-panel);
+}
+.ml-table th,
+.ml-table td {
+  text-align: left;
+  padding: 10px 14px;
+  border-bottom: 1px solid var(--border);
+  vertical-align: top;
+}
+.ml-table th {
+  background: var(--sunken);
+  font-size: 13px;
+}
+.ml-wrap {
+  word-break: break-all;
+  font-size: 12px;
+}
+.ml-attendees {
+  list-style: none;
+  margin: 8px 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.ml-with-side {
+  display: grid;
+  grid-template-columns: 240px 1fr;
+  gap: 32px;
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 24px 32px 64px;
+}
+.ml-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 16px;
+  margin-bottom: 16px;
+  flex-wrap: wrap;
+}
+.ml-side {
+  padding: 16px 12px;
+  border-right: 1px solid var(--border);
+}
+.ml-with-side > .ml-side {
+  border-right: 0;
+  padding: 0;
+}
+.ml-folderlist {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+.ml-folderlist button {
+  width: 100%;
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  padding: 8px 12px;
+  border: 0;
+  border-radius: var(--radius-control);
+  background: transparent;
+  font: inherit;
+  color: var(--foreground);
+  cursor: pointer;
+  text-align: left;
+}
+.ml-folderlist button:hover {
+  background: var(--sunken);
+}
+.ml-folderlist button.active {
+  background: var(--sunken);
+  font-weight: 600;
+}
+.ml-folderlist button span:nth-child(2) {
+  flex: 1;
+}
+.ml-count {
+  margin-left: auto;
+  min-width: 22px;
+  padding: 0 7px;
+  border-radius: 999px;
+  background: var(--encre);
+  color: #fff;
+  font-size: 12px;
+  text-align: center;
+}
+.ml-count--plain {
+  background: transparent;
+  color: var(--muted-foreground);
+}
+.ml-quota {
+  margin-top: 24px;
+  font-size: 12px;
+  color: var(--muted-foreground);
+}
+.ml-quota progress,
+.ml-card progress {
+  width: 100%;
+  height: 6px;
+  appearance: none;
+  border: 0;
+  border-radius: 3px;
+  background: var(--sunken);
+}
+.ml-quota progress::-webkit-progress-bar,
+.ml-card progress::-webkit-progress-bar {
+  background: var(--sunken);
+  border-radius: 3px;
+}
+.ml-quota progress::-webkit-progress-value,
+.ml-card progress::-webkit-progress-value {
+  background: var(--corail);
+  border-radius: 3px;
+}
+.ml-quota progress::-moz-progress-bar,
+.ml-card progress::-moz-progress-bar {
+  background: var(--corail);
+}
+.ml-newfolder {
+  color: var(--link);
+}
+
+/* Courrier: three columns */
+.ml-courrier {
+  display: grid;
+  grid-template-columns: 260px 360px minmax(0, 1fr);
+  min-height: calc(100vh - 112px);
+}
+.ml-folders {
+  padding: 16px 12px;
+}
+.ml-listcol {
+  border-right: 1px solid var(--border);
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  min-width: 0;
+}
+.ml-listcol header {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px;
+}
+.ml-filters {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  flex-wrap: wrap;
+}
+.ml-chip {
+  padding: 4px 14px;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  background: var(--card);
+  font: inherit;
+  cursor: pointer;
+}
+.ml-chip.on {
+  background: var(--encre);
+  color: #fff;
+  border-color: var(--encre);
+}
+.ml-seg {
+  margin-left: auto;
+  display: inline-flex;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-control);
+  overflow: hidden;
+}
+.ml-seg button {
+  padding: 4px 12px;
+  border: 0;
+  background: var(--card);
+  font: inherit;
+  cursor: pointer;
+}
+.ml-seg button[aria-pressed="true"] {
+  background: var(--encre);
+  color: #fff;
+}
+.ml-threads {
+  list-style: none;
+  margin: 0 -16px;
+  padding: 0;
+  overflow-y: auto;
+}
+.ml-thread {
+  width: 100%;
+  display: flex;
+  gap: 12px;
+  padding: 12px 16px;
+  border: 0;
+  border-top: 1px solid var(--border);
+  background: transparent;
+  text-align: left;
+  font: inherit;
+  cursor: pointer;
+  color: var(--foreground);
+}
+.ml-thread:hover {
+  background: var(--sunken);
+}
+.ml-thread.active {
+  background: var(--sunken);
+  box-shadow: inset 3px 0 0 var(--corail);
+}
+.ml-thread.unread strong,
+.ml-thread.unread .ml-thread__subject {
+  font-weight: 700;
+}
+.ml-thread.unread .ml-avatar {
+  box-shadow: 0 0 0 2px var(--corail);
+}
+.ml-thread__body {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  flex: 1;
+}
+.ml-thread__top {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+}
+.ml-thread__top time {
+  color: var(--muted-foreground);
+  font-size: 13px;
+}
+.ml-thread__subject,
+.ml-thread__snippet {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.ml-thread__snippet {
+  color: var(--muted-foreground);
+  font-size: 14px;
+}
+.ml-reading {
+  padding: 20px 28px;
+  min-width: 0;
+  overflow-y: auto;
+}
+.ml-subject {
+  font: 500 26px / 32px var(--font-heading);
+  margin: 0 0 12px;
+}
+.ml-message {
+  border: 1px solid var(--border);
+  border-radius: var(--radius-panel);
+  margin: 12px 0;
+  background: var(--card);
+}
+.ml-message__head {
+  width: 100%;
+  display: flex;
+  gap: 12px;
+  align-items: flex-start;
+  padding: 12px 16px;
+  border: 0;
+  background: transparent;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+  color: var(--foreground);
+}
+.ml-message__who {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  min-width: 0;
+}
+.ml-message__head time {
+  color: var(--muted-foreground);
+  font-size: 13px;
+  white-space: nowrap;
+}
+.ml-message__body {
+  padding: 0 20px 16px 64px;
+}
+.ml-html {
+  overflow-wrap: anywhere;
+}
+.ml-html img {
+  max-width: 100%;
+}
+.ml-html blockquote {
+  margin: 8px 0;
+  padding-left: 12px;
+  border-left: 3px solid var(--border);
+  color: var(--ink-2);
+}
+.ml-atts {
+  list-style: none;
+  margin: 8px 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.ml-att {
+  display: inline-flex;
+  gap: 8px;
+  align-items: center;
+  padding: 8px 12px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-control);
+}
+
+/* Compose */
+.ml-compose {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 400px;
+  min-height: calc(100vh - 112px);
+}
+.ml-compose__main {
+  padding: 24px 32px 48px;
+}
+.ml-compose__head {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+.ml-compose__head .ml-h1 {
+  flex: 1;
+}
+.ml-compose__foot {
+  display: flex;
+  gap: 8px;
+  margin-top: 16px;
+}
+.ml-field .ml-chips,
+.ml-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  align-items: center;
+  position: relative;
+  border: 1px solid var(--input);
+  border-radius: var(--radius-control);
+  background: var(--raised);
+  padding: 6px 8px;
+}
+.ml-chips input {
+  flex: 1;
+  min-width: 120px;
+  border: 0;
+  outline: 0;
+  background: transparent;
+  font: inherit;
+  color: var(--foreground);
+}
+.ml-chips:focus-within {
+  outline: 2px solid var(--focus);
+}
+.ml-recipient {
+  display: inline-flex;
+  gap: 6px;
+  align-items: center;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: var(--sunken);
+}
+.ml-recipient button {
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+  font-size: 16px;
+  line-height: 1;
+  color: var(--ink-2);
+}
+.ml-suggest {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 100%;
+  z-index: 10;
+  margin: 4px 0 0;
+  padding: 4px 0;
+  list-style: none;
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-popover);
+  box-shadow: var(--elev-pop);
+}
+.ml-suggest button {
+  display: block;
+  width: 100%;
+  padding: 8px 12px;
+  border: 0;
+  background: transparent;
+  text-align: left;
+  font: inherit;
+  cursor: pointer;
+  color: var(--foreground);
+}
+.ml-suggest button:hover,
+.ml-suggest button:focus-visible {
+  background: var(--sunken);
+}
+.ml-editor {
+  border: 1px solid var(--input);
+  border-radius: var(--radius-control);
+  background: var(--raised);
+  margin: 10px 0;
+}
+.ml-toolbar {
+  display: flex;
+  gap: 4px;
+  padding: 6px;
+  border-bottom: 1px solid var(--border);
+  background: var(--sunken);
+}
+.ml-toolbar button {
+  min-width: 32px;
+  height: 32px;
+  border: 0;
+  border-radius: var(--radius-control);
+  background: transparent;
+  cursor: pointer;
+  font: inherit;
+  color: var(--foreground);
+}
+.ml-toolbar button:hover {
+  background: var(--card);
+}
+.ml-editor__body {
+  min-height: 240px;
+  padding: 14px 16px;
+  outline: 0;
+}
+.ml-editor__body:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: -2px;
+}
+.ml-drivepanel {
+  border-left: 1px solid var(--border);
+  padding: 20px;
+  background: var(--card);
+}
+.ml-driveitems {
+  list-style: none;
+  margin: 12px -20px 0;
+  padding: 0;
+}
+.ml-driveitems li {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 20px;
+  border-top: 1px solid var(--border);
+}
+
+/* Agenda */
+.ml-agenda {
+  display: grid;
+  grid-template-columns: 280px minmax(0, 1fr) auto;
+  min-height: calc(100vh - 112px);
+}
+.ml-calmain {
+  padding: 20px 24px;
+  min-width: 0;
+}
+.ml-caltool {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-bottom: 12px;
+}
+.ml-caltool .ml-h1 {
+  flex: 1;
+  min-width: 200px;
+  margin-left: 8px;
+}
+.ml-invite {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  padding: 12px 16px;
+  border-radius: var(--radius-panel);
+  background: var(--warning);
+  color: var(--warning-foreground);
+  margin-bottom: 12px;
+}
+.ml-invite > div {
+  flex: 1;
+  min-width: 200px;
+}
+.ml-legend {
+  list-style: none;
+  display: flex;
+  gap: 18px;
+  flex-wrap: wrap;
+  margin: 8px 0 12px;
+  padding: 0;
+  font-size: 13px;
+  color: var(--ink-2);
+}
+.ml-legend li {
+  display: flex;
+  gap: 6px;
+  align-items: center;
+}
+.ml-swatch {
+  display: inline-block;
+  width: 14px;
+  height: 14px;
+  border-radius: 3px;
+  flex: none;
+}
+.ml-swatch--hatch {
+  background: repeating-linear-gradient(45deg, #9aa3ad 0 2px, #e5e9ee 2px 5px);
+}
+.ml-swatch--dash {
+  border: 2px dashed var(--algue);
+}
+.ml-swatch--ring {
+  border: 2px dashed var(--ink-2);
+}
+.ml-cals {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.ml-cals label {
+  display: flex;
+  gap: 8px;
+  align-items: flex-start;
+}
+.ml-mini__head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 8px;
+  text-transform: capitalize;
+}
+.ml-mini__head button {
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+  font-size: 18px;
+}
+.ml-mini__grid {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 2px;
+  text-align: center;
+}
+.ml-mini__dow {
+  font-size: 12px;
+  color: var(--muted-foreground);
+  text-align: center;
+  padding: 4px 0;
+}
+.ml-mini__grid button {
+  border: 0;
+  background: transparent;
+  padding: 6px 0;
+  border-radius: var(--radius-control);
+  cursor: pointer;
+  font: inherit;
+  color: var(--foreground);
+}
+.ml-mini__grid button.off {
+  color: var(--muted-foreground);
+}
+.ml-mini__grid button.today {
+  outline: 2px solid var(--corail);
+}
+.ml-mini__grid button.sel {
+  background: var(--sunken);
+  font-weight: 700;
+}
+.ml-week {
+  border: 1px solid var(--border);
+  border-radius: var(--radius-panel);
+  background: var(--card);
+  overflow: hidden;
+}
+.ml-week__head,
+.ml-week__allday,
+.ml-week__grid {
+  display: grid;
+  grid-template-columns: 56px repeat(var(--cols), minmax(0, 1fr));
+}
+.ml-week__head > span {
+  padding: 8px;
+  border-left: 1px solid var(--border);
+  font-size: 13px;
+  text-transform: capitalize;
+}
+.ml-week__head > span.today strong {
+  color: var(--corail);
+}
+.ml-week__head strong {
+  font-size: 20px;
+  font-weight: 500;
+  font-family: var(--font-heading);
+}
+.ml-week__allday {
+  border-top: 1px solid var(--border);
+}
+.ml-week__allday > * {
+  border-left: 1px solid var(--border);
+  padding: 4px;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  min-height: 32px;
+}
+.ml-week__allday > span:first-child {
+  border-left: 0;
+}
+.ml-week__grid {
+  border-top: 1px solid var(--border);
+  position: relative;
+  background: repeating-linear-gradient(to bottom, transparent 0 51px, var(--border) 51px 52px);
+}
+.ml-hours {
+  display: flex;
+  flex-direction: column;
+}
+.ml-hours span {
+  font-size: 12px;
+  color: var(--muted-foreground);
+  padding: 2px 8px;
+}
+.ml-daycol {
+  position: relative;
+  border-left: 1px solid var(--border);
+}
+.ml-ev {
+  --c: var(--corail);
+  display: block;
+  width: 100%;
+  text-align: left;
+  padding: 3px 8px;
+  border: 0;
+  border-left: 4px solid var(--c);
+  border-radius: 4px;
+  background: color-mix(in srgb, var(--c) 18%, white);
+  color: var(--foreground);
+  font: inherit;
+  font-size: 13px;
+  line-height: 17px;
+  cursor: pointer;
+  overflow: hidden;
+}
+.ml-ev--timed {
+  position: absolute;
+  left: 3px;
+  right: 3px;
+  width: auto;
+  display: flex;
+  flex-direction: column;
+}
+.ml-ev span {
+  color: var(--ink-2);
+  font-size: 12px;
+}
+.ml-ev--absence {
+  border-left-color: #9aa3ad;
+  background: repeating-linear-gradient(45deg, #eef1f4 0 4px, #e0e5ea 4px 8px);
+}
+.ml-ev--task {
+  background: transparent;
+  border: 2px dashed var(--algue);
+}
+.ml-ev--pending {
+  background: transparent;
+  border: 2px dashed var(--ink-2);
+}
+.ml-month {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-panel);
+  background: var(--card);
+  overflow: hidden;
+}
+.ml-month > div {
+  min-height: 96px;
+  padding: 4px;
+  border-top: 1px solid var(--border);
+  border-left: 1px solid var(--border);
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+.ml-month > div.off {
+  background: var(--sunken);
+}
+.ml-month__n {
+  font-size: 12px;
+  color: var(--muted-foreground);
+}
+.ml-panel {
+  position: relative;
+  width: 380px;
+  padding: 20px 24px;
+  border-left: 1px solid var(--border);
+  background: var(--card);
+}
+.ml-panel__close {
+  position: absolute;
+  right: 8px;
+  top: 8px;
+  font-size: 20px;
+}
+.ml-panel h2 {
+  font: 500 22px / 28px var(--font-heading);
+  margin: 0 24px 4px 0;
+}
+.ml-panel h3 {
+  font: 600 14px / 20px var(--font-sans);
+  margin: 16px 0 4px;
+}
+.ml-modal {
+  position: fixed;
+  inset: 0;
+  z-index: 50;
+  background: rgb(0 0 0 / 0.35);
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  padding: 48px 16px;
+  overflow-y: auto;
+}
+.ml-modal__card {
+  width: min(560px, 100%);
+  background: var(--card);
+  border-radius: var(--radius-panel);
+  padding: 24px;
+  box-shadow: var(--elev-sheet);
+}
+.ml-modal__card h2 {
+  font: 500 24px / 30px var(--font-heading);
+  margin: 0 0 8px;
+}
+.ml-planner {
+  margin: 8px 0;
+}
+.ml-planner ul {
+  list-style: none;
+  padding: 0;
+  margin: 8px 0;
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+/* Contacts */
+.ml-contacts {
+  display: grid;
+  grid-template-columns: 260px 360px minmax(0, 1fr);
+  min-height: calc(100vh - 112px);
+}
+
+/* Public booking pages */
+.ml-public {
+  max-width: 640px;
+  margin: 0 auto;
+  padding: 40px 20px 80px;
+}
+.ml-dayslots h2 {
+  font: 600 15px / 22px var(--font-sans);
+  margin: 16px 0 8px;
+  text-transform: capitalize;
+}
+.ml-dayslots div,
+.ml-slotgrid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.ml-honey {
+  position: absolute;
+  left: -9999px;
+  width: 1px;
+  height: 1px;
+  opacity: 0;
+}
+
+/* The phone: one column, lists first, reading and writing full width. */
+@media (max-width: 900px) {
+  .ml-courrier,
+  .ml-contacts,
+  .ml-agenda,
+  .ml-compose,
+  .ml-with-side {
+    display: flex;
+    flex-direction: column;
+    padding: 0;
+  }
+  .ml-with-side {
+    padding: 16px;
+  }
+  .ml-courrier > aside,
+  .ml-contacts > aside {
+    border-right: 0;
+    border-bottom: 1px solid var(--border);
+  }
+  .ml-listcol {
+    border-right: 0;
+  }
+  .ml-reading,
+  .ml-compose__main {
+    padding: 16px;
+  }
+  .ml-drivepanel,
+  .ml-panel {
+    width: auto;
+    border-left: 0;
+    border-top: 1px solid var(--border);
+  }
+  .ml-appbar {
+    gap: 12px;
+    padding: 0 12px;
+  }
+  .ml-week__grid,
+  .ml-week__head,
+  .ml-week__allday {
+    grid-template-columns: 40px repeat(var(--cols), minmax(0, 1fr));
+  }
+  .ml-message__body {
+    padding-left: 16px;
+  }
+  .ml-table {
+    display: block;
+    overflow-x: auto;
+  }
+}
+
+/* Compose: labels on the left, as in the mockup. */
+.ml-compose__main .ml-field {
+  flex-direction: row;
+  align-items: flex-start;
+  gap: 16px;
+}
+.ml-compose__main .ml-field > label,
+.ml-compose__main .ml-field > span {
+  width: 56px;
+  padding-top: 8px;
+}
+.ml-compose__main .ml-field > .tk-input,
+.ml-compose__main .ml-field > .ml-chips {
+  flex: 1;
+}
+.ml-with-side h2 {
+  font: 500 22px / 28px var(--font-heading);
+  margin: 24px 0 4px;
+}
+.ml-with-side h3 {
+  font: 600 15px / 22px var(--font-sans);
+  margin: 20px 0 4px;
+}
+.ml-drivepanel h2 {
+  font: 600 17px / 24px var(--font-sans);
+  margin: 0 0 12px;
+}

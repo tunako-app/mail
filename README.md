@@ -8,16 +8,67 @@
 **Mail, calendars, contacts and booking pages.** Tunako Mail is one of the sixteen apps of [Tunako](https://tunako-app.github.io/landing/), a suite of business apps with one account, one look, and links between the apps instead of copies, made by the team behind [Invoicerr](https://invoicerr.app).
 
 > [!NOTE]
-> Tunako Mail is planned. There is no code to run yet, and nothing here is a promise of a date.
+> Tunako Mail runs against the platform stack and a Stalwart mail server. Version `2026.12.0`. What works today, and what does not yet, is listed below.
 
-## What it will do
+It replaces Outlook and Bookings.
 
-- Mailboxes on your own domain
-- Shared calendars and contacts
-- Public booking pages that write into the calendar
-- Attachments become shared Tunako Drive links instead of copies
+## What works now
 
-It is meant to replace: Outlook, Bookings.
+- **Mailboxes** on the company domain (`prenom.nom@domain`, aliases, internal lists that follow a People team, shared mailboxes with managers and members, a size of 25 GB by default). A mailbox is made when `app.tunako.people.employee.joined` arrives and bound to the person when ID answers.
+- **Mail**: "Partager dans Chat" (the thread's URN posted in a channel with the person's own token), conversations in threads or lists, folders, archive, trash kept 30 days, full-text search, read, reply, reply all, forward, rich-text compose with the signature of the address and the company signature imposed by the admin, drafts saved as you type, sorting rules (run by the mail server as Sieve), out-of-office reply (also switched on by an approved leave), app passwords for IMAP, SMTP, CalDAV and CardDAV clients.
+- **Attachments are Drive links**: attach by Drive file, shared with the recipients at send (a right for a colleague, an external link for an outsider), a real copy per send, a large file becomes a link on its own, a received attachment is saved in Drive under `Mail / <sender>`.
+- **Sending at human pace**: 0.5 s between two mails, 100 a minute, no daily limit; an account that goes over is suspended for sending, never for receiving, and the admins are told. The automatic mail of the other apps goes through a queue (`POST /api/transactional`).
+- **Calendars**: personal, team and company calendars with shares, recurring events across time zones, invitations and answers as iMIP mail, free/busy and slot suggestions, a Chat call room in an event, linked documents, "Mes tâches" (task due dates, from Tasks events) and team "Absences" (approved leave, from People events).
+- **Contacts**: personal and shared address books, groups, the company directory mirrored from People, the CRM book written by the CRM, recipient autocomplete.
+- **Booking pages**: public pages with no sign-in, slots from the host's windows minus everything in their calendars, three confirm / cancel / move links, a unique index that holds the slot, `app.tunako.mail.booking.created` for the CRM.
+- **Administration**: domains and the SPF, DKIM and DMARC records with a live check, mailboxes and their sizes, shared mailboxes, aliases and lists, send limits and the suspended accounts, the transactional queue, what the filter held back, allowed and blocked senders, departures (redirect to the manager 60 or 90 days, then archive in Drive or delete), Exchange Online migration with resume, mbox / iCalendar / vCard export to Drive, the journal.
+
+### What is partial or missing
+
+- Calendars and contacts live in Stalwart (JMAP, so CalDAV and CardDAV): a phone or Thunderbird sees them, and what is made there is taken in by Mail on its next read (at most every two seconds). Mail's tables hold the ids, the rights, the links to other apps and an index of what Stalwart holds. Stalwart writes the invitees of an event as JSCalendar participants, not as classic `ATTENDEE` lines. An invitee's own CalDAV calendar does not get a copy of an event somebody else organizes. "Mes tâches" is read only in Mail, not for a CalDAV client signed in as its owner.
+- A change to one occurrence of a recurring event (`scope` `this` or `following`) answers 400; only `all` is done.
+- An invitation answered by an outside person's own calendar (an iMIP reply) is not read back.
+- The internal-only rule of a list (`acceptExternal` false) is stored but not enforced by the server.
+- Migration copies mail, events and contacts; attachments stay inside the messages (they are saved to Drive when a message is opened), they are not replaced by Drive links during the copy. The secret is read from Vault through an endpoint that is not in a contract yet.
+- Autocomplete does not yet list the people a Drive file is shared with.
+- V2 rows of the spec (scheduled send, undo, labels, S/MIME, AI buttons, resources, delegation) are not started.
+
+## Run it locally
+
+You need Node 22.22+ or 24.15+, Docker, and the platform stack running (`npm run stack:services && npm run seed` in [tunako-app/platform](https://github.com/tunako-app/platform): PostgreSQL :5132, NATS :5122, OpenFGA :5180).
+
+```sh
+npm install                                   # the @tunako/* packages are linked from ../platform until they are on npm
+npm run dev:env                               # .env.dev: a random password for the Stalwart administrator (gitignored)
+docker compose --env-file .env.dev -f compose.dev.yaml up -d
+npm run dev:stalwart                          # sets Stalwart up once, then restarts it
+npm run build
+set -a; . ./.env.dev; set +a
+node dist/main.js                             # http://localhost:5105
+npm test                                      # against the platform stack and Stalwart
+```
+
+`npm run dev:web` serves the web app with Vite on :5173 and proxies `/api` to :5105. The tests use throwaway databases, OpenFGA stores and mail domains, and small fakes of Drive, Chat and ID.
+
+Stalwart listens on `127.0.0.1:5190` (JMAP and its management API) and `127.0.0.1:5125` (SMTP, used by the tests to deliver "outside" mail; it never relays to the Internet). It is never exposed: the Mail service signs in as its administrator and acts on any account.
+
+## Environment variables
+
+| Variable | Default | What it is |
+| --- | --- | --- |
+| `PORT`, `HOST` | `5105`, `127.0.0.1` | where Mail listens (`HOST=0.0.0.0` in the image) |
+| `DATABASE_URL` | `postgres://postgres@127.0.0.1:5132/mail` | Mail's database |
+| `TUNAKO_ORG`, `NATS_URL`, `OPENFGA_URL`, `OIDC_ISSUER`, `APP_URL_<APP>` | as in the platform | the shared services and the other apps' addresses |
+| `STALWART_URL` | `http://127.0.0.1:5190` | the mail server's HTTP address |
+| `STALWART_ADMIN_USER`, `STALWART_ADMIN_PASSWORD` | `admin`, none | the administrator Mail signs in as (an account or an API key of Stalwart) |
+| `MAIL_SERVER_HOST` | `mail.<primary domain>` | the host name shown to third-party clients |
+| `MAIL_SERVICE_TOKEN` | none | a token of an ID service account: lets Mail save attachments in Drive and archive a leaver's mailbox when nobody is signed in |
+| `MAIL_JOBS` | on | `off` stops the timers (queue, trash, departures) |
+| `GRAPH_URL`, `GRAPH_LOGIN_URL` | Microsoft's | only to point the Exchange migration at a test double |
+
+## The mail server
+
+Stalwart (AGPL-3.0, `stalwartlabs/stalwart`) provides SMTP, IMAP, JMAP, spam and virus filtering and DKIM signing; Mail provisions its domains, accounts, aliases and lists through its management API and reads and writes messages through JMAP. Mail never rewrites SMTP, IMAP or Sieve. In production run Stalwart behind Mail with its own volumes, publish the DNS records the admin screen shows, and give Mail the credentials of an administrator account or API key.
 
 ## How it fits in the suite
 
@@ -54,4 +105,4 @@ The envelope flap lifts. Every Tunako app cuts the same rounded plane along the 
 
 ## Licence
 
-No licence has been chosen for this repository yet. The Tunako name and logos are not licensed for reuse.
+[AGPL-3.0](LICENSE). The Tunako name and logos are not licensed for reuse.
