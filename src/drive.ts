@@ -34,7 +34,13 @@ export class Drive {
     return process.env.MAIL_SERVICE_TOKEN ? `Bearer ${process.env.MAIL_SERVICE_TOKEN}` : null;
   }
 
-  private async req(auth: string, method: string, path: string, body?: unknown): Promise<Response> {
+  private async req(
+    auth: string,
+    method: string,
+    path: string,
+    body?: unknown,
+    actAs?: string,
+  ): Promise<Response> {
     const base = this.cfg.appUrls.drive.replace(/\/$/, '');
     const isForm = body instanceof FormData;
     let res: Response;
@@ -43,6 +49,7 @@ export class Drive {
         method,
         headers: {
           Authorization: auth,
+          ...(actAs ? { 'X-Tunako-Act-As': actAs } : {}),
           ...(body !== undefined && !isForm ? { 'Content-Type': 'application/json' } : {}),
         },
         body: body === undefined ? undefined : isForm ? body : JSON.stringify(body),
@@ -60,12 +67,18 @@ export class Drive {
     return (await this.req(auth, method, path, body)).json() as Promise<T>;
   }
 
-  file = (auth: string, id: string) =>
-    this.json<DriveFile>(auth, 'GET', `/api/files/${encodeURIComponent(id)}`);
+  /** `actAs`: the user a service account with `drive:act-as` reads for (the sender of a transactional mail). */
+  async file(auth: string, id: string, actAs?: string): Promise<DriveFile> {
+    return (
+      await this.req(auth, 'GET', `/api/files/${encodeURIComponent(id)}`, undefined, actAs)
+    ).json() as Promise<DriveFile>;
+  }
 
-  async download(auth: string, id: string): Promise<Buffer> {
+  async download(auth: string, id: string, actAs?: string): Promise<Buffer> {
     return Buffer.from(
-      await (await this.req(auth, 'GET', `/api/files/${encodeURIComponent(id)}/download`)).arrayBuffer(),
+      await (
+        await this.req(auth, 'GET', `/api/files/${encodeURIComponent(id)}/download`, undefined, actAs)
+      ).arrayBuffer(),
     );
   }
 

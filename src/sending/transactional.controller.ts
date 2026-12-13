@@ -27,7 +27,8 @@ export class TransactionalController {
   async send(@CurrentUser() user: AuthUser, @Headers('authorization') auth: string, @Body() body: unknown) {
     if (user.kind !== 'service' || !appRoles(auth).includes('mail:sender'))
       throw new ForbiddenException('a service account with the mail:sender role is needed');
-    return this.queue.enqueue(user.id, auth, asBody(body));
+    // A service account that may act for a user in Drive reads the attachments as the sender, whose files they are.
+    return this.queue.enqueue(user.id, auth, asBody(body), appRoles(auth).includes('drive:act-as'));
   }
 
   @Get(':id')

@@ -138,6 +138,10 @@ describe('events', () => {
       body: [],
     });
     expect((await t.get('alice', `/api/events?${range}&attendee=not-an-address`)).status).toBe(400);
+    // The CRM asks for the 2 years before and the year after today: wide for an attendee, never for a plain view.
+    const wide = `from=${new Date(Date.now() - 2 * 365 * 86_400_000).toISOString()}&to=${new Date(Date.now() + 365 * 86_400_000).toISOString()}`;
+    expect((await t.get('alice', `/api/events?${wide}&attendee=client@outside.example`)).status).toBe(200);
+    expect((await t.get('alice', `/api/events?${wide}`)).status).toBe(400);
   });
 
   it('answers an invitation, mails the organizer, and refuses a person who is not invited', async () => {

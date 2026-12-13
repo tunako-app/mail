@@ -97,6 +97,8 @@ export class FakeDrive {
   links: string[] = [];
   uploads: Array<{ name: string; folderId: string; size: number }> = [];
   folders = new Map<string, { id: string; urn: string; name: string; parentId: string }>();
+  /** The `X-Tunako-Act-As` of each read of a file (undefined when the call carried none). */
+  readActAs: Array<string | undefined> = [];
   /** Files this fake refuses to a caller (403). */
   forbid = new Set<string>();
   refuseLinks = false;
@@ -123,6 +125,7 @@ export class FakeDrive {
       let x: RegExpExecArray | null;
       if ((x = m(/^\/api\/files\/([^/]+)$/)) && req.method === 'GET') {
         const f = this.files.get(x[1]);
+        this.readActAs.push(req.headers['x-tunako-act-as'] as string | undefined);
         if (this.forbid.has(x[1])) return send(403);
         return f ? send(200, { ...f, bytes: undefined }) : send(404);
       }

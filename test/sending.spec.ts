@@ -310,6 +310,35 @@ describe('transactional mail', () => {
     expect((await call(await t.token('someone'), 'GET', `/api/transactional/${q.body.id}`)).status).toBe(403);
   });
 
+  it('reads the attachments as the sender when the service account may act for users in Drive', async () => {
+    await setLimits({ minIntervalMs: 0, perMinute: 1000 });
+    t.drive.readActAs.length = 0;
+    const plain = await t.token('invoicerr', { kind: 'service', app_roles: ['mail:sender'] });
+    expect(
+      (
+        await call(
+          plain,
+          'POST',
+          '/api/transactional',
+          svc({ idempotencyKey: 'att-1', attachments: [{ fileUrn: 'urn:tunako:acme:drive:file:f1' }] }),
+        )
+      ).status,
+    ).toBe(202);
+    const signer = await t.token('sign', { kind: 'service', app_roles: ['mail:sender', 'drive:act-as'] });
+    expect(
+      (
+        await call(
+          signer,
+          'POST',
+          '/api/transactional',
+          svc({ idempotencyKey: 'att-2', attachments: [{ fileUrn: 'urn:tunako:acme:drive:file:f1' }] }),
+        )
+      ).status,
+    ).toBe(202);
+    // Without the role the service reads as itself; with it, as the person the mail is from (alice).
+    expect(t.drive.readActAs).toEqual([undefined, 'alice']);
+  });
+
   it('refuses a person, a service without the role, and an address of nobody', async () => {
     expect((await t.post('alice', '/api/transactional', svc({ idempotencyKey: 'k9' }))).status).toBe(403);
     expect(
