@@ -95,7 +95,11 @@ export class Transactional {
     return rows[0] ? this.boxes.byId(rows[0].mailbox_id) : undefined;
   }
 
-  async enqueue(clientId: string, auth: string, body: Record<string, any>) {
+  /**
+   * `canActAs`: the caller's token holds `drive:act-as`. The attachments are the sender's own files (Sign's signed
+   * PDF in the sender's Drive): a service account sees nothing in a person's space, so they are read as the sender.
+   */
+  async enqueue(clientId: string, auth: string, body: Record<string, any>, canActAs = false) {
     const from = body.from;
     if (!isEmail(from)) bad('from must be an email address');
     if (!Array.isArray(body.to) || body.to.length === 0) bad('a message needs at least one recipient');
@@ -116,6 +120,7 @@ export class Transactional {
     ).rows[0];
     if (first) throw new ConflictException(await this.status(first));
 
+    const actAs = canActAs ? (box.user_id ?? undefined) : undefined;
     const links: Payload['links'] = [];
     const copies: Payload['copies'] = [];
     const all = [...body.to, ...(body.cc ?? []), ...(body.bcc ?? [])] as Addr[];
@@ -124,7 +129,7 @@ export class Transactional {
       const fileId = idOfUrn(String(a.fileUrn));
       let file: Awaited<ReturnType<Drive['file']>>;
       try {
-        file = await this.drive.file(auth, fileId);
+        file = await this.drive.file(auth, fileId, actAs);
       } catch (err) {
         if (err instanceof DriveError && err.status === 404) return missing('unknown file');
         if (err instanceof DriveError && (err.status === 401 || err.status === 403))
@@ -135,7 +140,7 @@ export class Transactional {
         copies.push({
           name: file.name,
           type: file.mimeType,
-          base64: (await this.drive.download(auth, fileId)).toString('base64'),
+          base64: (await this.drive.download(auth, fileId, actAs)).toString('base64'),
         });
         continue;
       }

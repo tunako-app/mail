@@ -466,7 +466,10 @@ export class Calendars implements OnModuleInit {
     const to = new Date(q.to ?? '');
     if (Number.isNaN(from.getTime()) || Number.isNaN(to.getTime()) || to <= from)
       bad('from and to must be date-times, to after from');
-    if (to.getTime() - from.getTime() > 400 * 86_400_000) bad('a range of 400 days at most');
+    // A calendar view is one screen (400 days at most); the CRM timeline of a contact asks for the years around today
+    // with `attendee` (the contract says "combine with a wide from and to"), still bounded: 5 years.
+    const maxDays = q.attendee === undefined ? 400 : 1830;
+    if (to.getTime() - from.getTime() > maxDays * 86_400_000) bad(`a range of ${maxDays} days at most`);
     const limit = Math.min(1000, Math.max(1, Number(q.limit ?? 500) || 500));
     await this.sync.pullFor(q.userId ? [userId, q.userId] : [userId]);
     const wanted = q.calendarIds ? q.calendarIds.split(',').filter(Boolean) : null;
