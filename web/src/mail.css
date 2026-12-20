@@ -1,8 +1,20 @@
 /* Tunako Mail: the look of the mockups, in the Récif tokens of @tunako/ui. */
+/* The frame is the window: the Tunako bar, the app header and the panes' headers stay put, only the content scrolls
+   (a phone keeps the document scroll, its tab bar is fixed to the window). `dvh` is the visible height, which `vh`
+   is not on a browser whose toolbar comes and goes. */
 .ml-shell {
   min-height: 100%;
   height: auto;
   background: var(--background);
+}
+@media (min-width: 640px) {
+  .ml-shell {
+    height: 100dvh;
+    min-height: 0;
+    overflow: hidden;
+    /* A visually hidden label placed against the document would escape this overflow and scroll it again. */
+    position: relative;
+  }
 }
 .ml-appbar {
   display: flex;
@@ -13,6 +25,7 @@
   border-bottom: 1px solid var(--border);
   min-height: 56px;
   overflow-x: auto;
+  flex: none;
 }
 .ml-appbar__name {
   display: inline-flex;
@@ -53,6 +66,33 @@
 .ml-main {
   width: 100%;
   flex: 1;
+}
+@media (min-width: 640px) {
+  /* `min-height: 0` lets the flex item shrink below its content, which is what makes it scroll. */
+  .ml-main {
+    flex: 1 1 0;
+    min-height: 0;
+    overflow: auto;
+  }
+}
+@media (min-width: 901px) {
+  /* The multi-pane screens fill the content area and each of their panes owns its scroll (the list, the message,
+     the form): they stack into one column, and scroll with the page, below this width. */
+  .ml-courrier,
+  .ml-contacts,
+  .ml-agenda,
+  .ml-compose {
+    height: 100%;
+    min-height: 0;
+    grid-template-rows: minmax(0, 1fr);
+  }
+  .ml-courrier > *,
+  .ml-contacts > *,
+  .ml-agenda > *,
+  .ml-compose > * {
+    min-height: 0;
+    overflow-y: auto;
+  }
 }
 .ml-h1 {
   font: 500 28px / 34px var(--font-heading);
