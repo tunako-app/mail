@@ -70,6 +70,12 @@ Stalwart listens on `127.0.0.1:5190` (JMAP and its management API) and `127.0.0.
 
 Stalwart (AGPL-3.0, `stalwartlabs/stalwart`) provides SMTP, IMAP, JMAP, spam and virus filtering and DKIM signing; Mail provisions its domains, accounts, aliases and lists through its management API and reads and writes messages through JMAP. Mail never rewrites SMTP, IMAP or Sieve. In production run Stalwart behind Mail with its own volumes, publish the DNS records the admin screen shows, and give Mail the credentials of an administrator account or API key.
 
+## Image
+
+Pushing a tag `v*` (for example `git tag v2026.12.1 && git push origin v2026.12.1`) runs `.github/workflows/release.yml`,
+which publishes `ghcr.io/tunako-app/mail:<version>` and `:latest` for `linux/amd64` and `linux/arm64`, with a provenance
+attestation. The image listens on port 5105.
+
 ## How it fits in the suite
 
 - One account for every app, through [Tunako ID](https://github.com/tunako-app/id).
